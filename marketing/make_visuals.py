@@ -104,8 +104,11 @@ def hero():
     b.append(f'<ellipse cx="1340" cy="170" rx="520" ry="360" fill="url(#glow)"/>')
     b.append(pill(64, 54, "OPEN SOURCE  ·  Apache-2.0 + CC-BY-4.0", ACCENT, 14, 12, 30))
     b.append(txt(64, 150, "Your agent can run any command.", 62, TEXT, 700))
-    b.append(txt(64, 222, "Now there's a ", 62, TEXT, 700) + txt(64 + 390, 222, "brakes", 62, ACTION, 800) +
-             txt(64 + 390 + 224, 222, " before it does.", 62, TEXT, 700))
+    b.append(
+        f'<text x="64" y="222" font-size="62" fill="{TEXT}" font-weight="700" font-family="{SANS}">'
+        f"Now there's a <tspan fill=\"{ACTION}\" font-weight=\"800\">brakes</tspan> before it does."
+        "</text>"
+    )
     b.append(txt(64, 280, "A 4B local model decides allow / confirm / block on shell commands,", 24, MUTED, 400))
     b.append(txt(64, 312, "with a reason and a safer alternative. Runs on your laptop. No cloud call.", 24, MUTED, 400))
 

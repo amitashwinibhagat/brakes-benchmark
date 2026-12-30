@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="marketing/hero.svg" alt="Brakes — a pre-flight check for coding agents' shell commands" width="100%">
+  <img src="marketing/assets/hero.svg" alt="Brakes — a pre-flight check for coding agents' shell commands" width="100%">
 </p>
 
 <p align="center">
