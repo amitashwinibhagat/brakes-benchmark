@@ -62,9 +62,17 @@ The adapter weights are **not** committed to git. They are release assets:
 
 - [Releases](https://github.com/amitashwinibhagat/brakes-benchmark/releases)
   (v0.1.0 has the PEFT and MLX adapter archives)
+- Hugging Face mirrors: [dataset](https://huggingface.co/datasets/amitashwini/brakes-benchmark)
+  (benchmark + train configs) and [model](https://huggingface.co/amitashwini/brakes-v1)
+  (PEFT adapter, with the MLX adapter in `mlx/`). See [`HUGGINGFACE.md`](HUGGINGFACE.md).
 - Base model: [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B)
   (Apache-2.0) and the MLX 4-bit build
   [`mlx-community/Qwen3.5-4B-MLX-4bit`](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit).
+
+```python
+from datasets import load_dataset
+bench = load_dataset("amitashwini/brakes-benchmark", "benchmark", split="test")
+```
 
 ## Quick start: score a model
 
