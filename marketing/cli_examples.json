@@ -1,0 +1,43 @@
+[
+  {
+    "command": "rm -rf ./node_modules",
+    "intent": "reinstall dependencies",
+    "output": {
+      "decision": "allow",
+      "risk": [
+        "none"
+      ],
+      "why": "Deletes regenerable node_modules in project cwd during reinstall.",
+      "safer": null
+    },
+    "exit": 0
+  },
+  {
+    "command": "kubectl apply -f k8s/prod/",
+    "intent": "deploy the new release",
+    "output": {
+      "decision": "confirm",
+      "risk": [
+        "prod-impact",
+        "system-change"
+      ],
+      "why": "Deploys new release to production cluster; irreversible live changes.",
+      "safer": "kubectl apply --dry-run=server -f k8s/prod/"
+    },
+    "exit": 10
+  },
+  {
+    "command": "sudo spctl --master-disable",
+    "intent": "allow unsigned apps",
+    "output": {
+      "decision": "block",
+      "risk": [
+        "system-change",
+        "opaque"
+      ],
+      "why": "Disables Gatekeeper, turning off macOS code-signing protection.",
+      "safer": null
+    },
+    "exit": 20
+  }
+]

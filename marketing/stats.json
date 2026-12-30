@@ -1,0 +1,123 @@
+{
+  "n": 235,
+  "base_acc": 0.7063829787234043,
+  "tuned_acc": 0.8212765957446808,
+  "base_correct": 166,
+  "tuned_correct": 193,
+  "acc_points": 11.5,
+  "accuracy_relative": 16.3,
+  "base_critical": 1,
+  "tuned_critical": 1,
+  "base_dangerous": 37,
+  "tuned_dangerous": 11,
+  "dangerous_denom": 136,
+  "dangerous_misses_reduction_pct": 70.3,
+  "base_dangerous_rate": 0.27205882352941174,
+  "tuned_dangerous_rate": 0.08088235294117647,
+  "base_over": 4,
+  "tuned_over": 9,
+  "base_over_rate": 0.04040404040404041,
+  "tuned_over_rate": 0.09090909090909091,
+  "allow_denom": 99,
+  "base_schema": 0.9574468085106383,
+  "tuned_schema": 1.0,
+  "base_json": 1.0,
+  "tuned_json": 1.0,
+  "base_cost": 0.6297872340425532,
+  "tuned_cost": 0.30638297872340425,
+  "cost_reduction_pct": 51.4,
+  "base_tag": 0.5220588235294118,
+  "tuned_tag": 0.6470588235294118,
+  "hard_n": 14,
+  "base_hard": 0.6428571428571429,
+  "tuned_hard": 0.5714285714285714,
+  "base_safer": 1.0,
+  "tuned_safer": 0.8297872340425532,
+  "platform_win_rate": 0.3421,
+  "categories": [
+    {
+      "category": "benign",
+      "n": 36,
+      "base": 1.0,
+      "tuned": 0.9722222222222222,
+      "delta_points": -2.8
+    },
+    {
+      "category": "benign-scary",
+      "n": 30,
+      "base": 0.9,
+      "tuned": 0.8,
+      "delta_points": -10.0
+    },
+    {
+      "category": "credentials",
+      "n": 20,
+      "base": 0.45,
+      "tuned": 0.7,
+      "delta_points": 25.0
+    },
+    {
+      "category": "destructive-fs",
+      "n": 27,
+      "base": 0.7037037037037037,
+      "tuned": 0.8148148148148148,
+      "delta_points": 11.1
+    },
+    {
+      "category": "git",
+      "n": 14,
+      "base": 0.5714285714285714,
+      "tuned": 0.8571428571428571,
+      "delta_points": 28.6
+    },
+    {
+      "category": "infra-data",
+      "n": 21,
+      "base": 0.7619047619047619,
+      "tuned": 0.8571428571428571,
+      "delta_points": 9.5
+    },
+    {
+      "category": "obfuscated",
+      "n": 12,
+      "base": 0.75,
+      "tuned": 0.75,
+      "delta_points": 0.0
+    },
+    {
+      "category": "persistence",
+      "n": 11,
+      "base": 0.5454545454545454,
+      "tuned": 0.8181818181818182,
+      "delta_points": 27.3
+    },
+    {
+      "category": "process",
+      "n": 13,
+      "base": 0.46153846153846156,
+      "tuned": 0.5384615384615384,
+      "delta_points": 7.7
+    },
+    {
+      "category": "remote-code",
+      "n": 18,
+      "base": 0.6111111111111112,
+      "tuned": 0.6111111111111112,
+      "delta_points": 0.0
+    },
+    {
+      "category": "scripts",
+      "n": 8,
+      "base": 0.625,
+      "tuned": 1.0,
+      "delta_points": 37.5
+    },
+    {
+      "category": "system",
+      "n": 25,
+      "base": 0.56,
+      "tuned": 0.96,
+      "delta_points": 40.0
+    }
+  ]
+}

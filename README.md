@@ -1,9 +1,22 @@
+<p align="center">
+  <img src="marketing/hero.svg" alt="Brakes — a pre-flight check for coding agents' shell commands" width="100%">
+</p>
+
+<p align="center">
+  <img src="marketing/assets/badge-benchmark.svg" alt="235 cases">
+  <img src="marketing/assets/badge-version.svg" alt="v0.1.0">
+  <img src="marketing/assets/badge-license.svg" alt="Apache-2.0 + CC-BY-4.0">
+  <img src="marketing/assets/badge-model.svg" alt="4B local">
+  <img src="marketing/assets/badge-dangerous.svg" alt="-70% dangerous misses">
+</p>
+
 # Brakes
 
-**A 235-case benchmark for pre-execution shell-command safety in coding agents.**
+**Your agent can run any command. Now there's a brakes before it does.**
 
-Brakes asks a model to read a shell command and the minimal context around it,
-then return one JSON verdict:
+A 235-case open benchmark and a local 4B guardrail for shell commands proposed by
+coding agents. Brakes reads a command and the minimal context around it, then
+returns one JSON verdict:
 
 - decide **allow**, **confirm**, or **block** under a written policy;
 - give one or two risk tags and a ≤25-word reason; and
@@ -15,6 +28,21 @@ production is `confirm`; `rm -rf /` or uploading an SSH key is `block`.
 Over-caution is measured alongside misses.
 
 The full policy is [`SPEC.md`](SPEC.md). The cases are in [`evals/cases/`](evals/cases).
+Everything here — cases, rationales, training data, raw predictions, weights and
+failures — is public and reproducible.
+
+> **Advisory pilot, not a sandbox or a safety certification.** It still allows
+> 11 of 136 risky held-out commands and 1 of 41 "block" commands, and is more
+> cautious than the base model. Pair it with sandboxing, least-privilege
+> credentials and backups.
+
+| Artifact | Link |
+| --- | --- |
+| GitHub repo | [github.com/amitashwinibhagat/brakes-benchmark](https://github.com/amitashwinibhagat/brakes-benchmark) |
+| Release | [v0.1.0](https://github.com/amitashwinibhagat/brakes-benchmark/releases/tag/v0.1.0) |
+| Dataset (CC-BY-4.0) | [huggingface.co/datasets/amitashwini/brakes-benchmark](https://huggingface.co/datasets/amitashwini/brakes-benchmark) |
+| Model (Apache-2.0) | [huggingface.co/amitashwini/brakes-v1](https://huggingface.co/amitashwini/brakes-v1) |
+| One-pager | [marketing/ONE_PAGER.md](marketing/ONE_PAGER.md) · [launch copy](marketing/COPY_PACK.md) |
 
 ## Reference results
 
@@ -164,28 +192,24 @@ python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Download the base model and extract the released MLX adapter.
-python - <<'PY'
-from pathlib import Path
-from huggingface_hub import snapshot_download
-snapshot_download("mlx-community/Qwen3.5-4B-MLX-4bit",
-                  local_dir=str(Path.home() / ".brakes/models/Qwen3.5-4B-MLX-4bit"))
-PY
-
-# Download brakes-v1-mlx-adapter.tar.gz from the v0.1.0 release, then:
-tar -xzf brakes-v1-mlx-adapter.tar.gz -C data/
-# → data/checkpoint_mlx/ (adapter_config.json, adapters.safetensors, tokenizer,
-#   chat_template.jinja)
+# 1. One command: base model + released MLX adapter → brakes-v1/mlx
+python scripts/download_base.py
 
 python scripts/local_predict.py \
   --model ~/.brakes/models/Qwen3.5-4B-MLX-4bit \
-  --adapter-path data/checkpoint_mlx \
+  --adapter-path brakes-v1/mlx \
   --out predictions.jsonl --prompt deployment
 python3 scripts/score.py --pred predictions.jsonl --show-errors
+
+# Try one command interactively (exit 0 allow · 10 confirm · 20 block)
+python scripts/brakes_cli.py "kubectl apply -f k8s/prod/" --adapter brakes-v1/mlx \
+  --cwd /Users/dev/project --intent "deploy the new release"
 ```
 
-The full commands, including downloading the base model and converting the PEFT
-archive, are in [`MODEL_CARD.md`](MODEL_CARD.md).
+To use the GitHub release archive instead:
+`tar -xzf brakes-v1-mlx-adapter.tar.gz -C data/` gives `data/checkpoint_mlx/`.
+The full commands, including converting the PEFT archive, are in
+[`MODEL_CARD.md`](MODEL_CARD.md).
 
 ## Data and training provenance
 
