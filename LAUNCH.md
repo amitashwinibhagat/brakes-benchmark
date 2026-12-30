@@ -29,15 +29,15 @@ sandboxing and least privilege.
 
 | Asset | File | Use |
 | --- | --- | --- |
-| Hero (16:9) | `assets/hero.png` / `.svg` | Repo header, landing, PH gallery |
-| Social card (1200×630) | `assets/hero-og.png` | OG/Twitter meta, LinkedIn link preview |
-| Square (1080×1080) | `assets/social-square.png` | Instagram/WhatsApp/PH thumbnail |
-| Scorecard | `assets/scorecard.png` | The headline claim, X #2, LinkedIn #1 |
-| Category bars | `assets/category-bars.png` | Where it helps / regresses |
-| Confusion | `assets/confusion.png` | The "confirm" story (35 → 70) |
-| Pipeline | `assets/pipeline.png` | Explains the flow |
-| Terminal | `assets/terminal.png` | Real outputs + exit codes |
-| Badges | `assets/badge-*.svg` | README, cards, posts |
+| Hero (16:9) | `marketing/assets/hero.png` / `.svg` | Repo header, landing, PH gallery |
+| Social card (1200×630) | `marketing/assets/hero-og.png` | OG/Twitter meta, LinkedIn link preview |
+| Square (1080×1080) | `marketing/assets/social-square.png` | Instagram/WhatsApp/PH thumbnail |
+| Scorecard | `marketing/assets/scorecard.png` | The headline claim, X #2, LinkedIn #1 |
+| Category bars | `marketing/assets/category-bars.png` | Where it helps / regresses |
+| Confusion | `marketing/assets/confusion.png` | The "confirm" story (35 → 70) |
+| Pipeline | `marketing/assets/pipeline.png` | Explains the flow |
+| Terminal | `marketing/assets/terminal.png` | Real outputs + exit codes |
+| Badges | `marketing/assets/badge-*.svg` | README, cards, posts |
 
 ## Suggested launch sequence
 
