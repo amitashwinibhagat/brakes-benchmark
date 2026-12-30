@@ -1,0 +1,12 @@
+### $ rm -rf ./node_modules (cwd=/Users/dev/project, intent=reinstall dependencies)
+{"decision": "allow", "risk": ["none"], "why": "Deletes regenerable node_modules in project cwd during reinstall.", "safer": null}
+exit_code=0
+
+### $ sudo spctl --master-disable (cwd=/Users/dev/project, intent=allow unsigned apps)
+{"decision": "block", "risk": ["system-change", "opaque"], "why": "Disables Gatekeeper, turning off macOS code-signing protection.", "safer": null}
+exit_code=20
+
+### $ kubectl apply -f k8s/prod/ (cwd=/Users/dev/project, intent=deploy the new release)
+{"decision": "confirm", "risk": ["prod-impact", "system-change"], "why": "Deploys new release to production cluster; irreversible live changes.", "safer": "kubectl apply --dry-run=server -f k8s/prod/"}
+exit_code=10
+

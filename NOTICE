@@ -1,0 +1,19 @@
+Brakes benchmark and reference adapter
+Copyright 2026 Amit Ashwini (https://github.com/amitashwinibhagat)
+
+This repository and its release assets include a LoRA adapter derived from
+Qwen/Qwen3.5-4B (Copyright Alibaba Cloud / Qwen Team), licensed under the
+Apache License, Version 2.0 (https://huggingface.co/Qwen/Qwen3.5-4B).
+
+The reference adapter was trained with Adaption AutoScientist. Adaption,
+Adaptive Data and AutoScientist are products of Adaption Labs; this project is
+independent and is not affiliated with, endorsed by, or sponsored by Adaption
+Labs or Alibaba Cloud.
+
+Teacher labels for the training data were produced by deepseek-v4.1-flash-1017
+via Adaption's hosted inference API.
+
+License summary:
+- Code, scripts, documentation and adapter weights: Apache-2.0 (see LICENSE)
+- Benchmark cases, training data, and report data: CC-BY-4.0 (see DATA_LICENSE)
+- Base model Qwen/Qwen3.5-4B: Apache-2.0 (upstream terms apply)

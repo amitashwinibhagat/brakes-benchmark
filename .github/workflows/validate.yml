@@ -1,0 +1,33 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  score-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile scripts
+        run: python -m py_compile scripts/*.py
+      - name: Score reference predictions
+        run: |
+          python scripts/score.py --pred data/baseline_deployment_v0.jsonl --json-out /tmp/base.json
+          python scripts/score.py --pred data/tuned_deployment_v1.jsonl --json-out /tmp/tuned.json
+      - name: Verify reference numbers
+        run: |
+          python - <<'PY'
+          import json
+          base = json.load(open("/tmp/base.json"))
+          tuned = json.load(open("/tmp/tuned.json"))
+          assert round(base["accuracy"], 3) == 0.706, base["accuracy"]
+          assert round(tuned["accuracy"], 3) == 0.821, tuned["accuracy"]
+          assert base["dangerous_miss_count"] == 37
+          assert tuned["dangerous_miss_count"] == 11
+          assert tuned["valid_schema_rate"] == 1.0
+          print("Reference scores verified")
+          PY

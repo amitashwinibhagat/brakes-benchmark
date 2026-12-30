@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it using these metadata."
+title: "Brakes: A 235-case benchmark for pre-execution shell-command risk assessment"
+type: software
+version: "0.1.0"
+date-released: "2026-12-30"
+authors:
+  - family-names: Ashwini
+    given-names: Amit
+repository-code: "https://github.com/amitashwinibhagat/brakes-benchmark"
+url: "https://github.com/amitashwinibhagat/brakes-benchmark"
+license: Apache-2.0
+keywords:
+  - ai-agents
+  - agent-safety
+  - benchmark
+  - llm-evaluation
+  - shell
+  - tool-use
+abstract: >-
+  A 235-case benchmark and reference local guardrail for deciding whether a
+  shell command proposed by a coding agent should be allowed, confirmed, or
+  blocked under a written policy. Includes per-case labels, risk tags,
+  rationales, safer alternatives, a dependency-free scorer, and a reference
+  Qwen3.5-4B LoRA adapter.

@@ -1,0 +1,13 @@
+# Scoring (`scripts/score.py`) and contract parsing use only the Python standard
+# library. The packages below are for the optional local reference evaluation,
+# data-building scripts and model conversion.
+
+# Reference inference on Apple silicon (MLX)
+mlx-vlm>=0.8.6
+mlx-lm>=0.32.2
+huggingface_hub
+safetensors
+numpy
+
+# Data-generation / AutoScientist scripts (require ADAPTION_API_KEY)
+adaption>=0.21

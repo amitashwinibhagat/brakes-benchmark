@@ -1,0 +1,55 @@
+name: Leaderboard submission
+description: Submit a reproducible result on the Brakes benchmark (235 cases)
+title: "[submission] <model name>"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for submitting. This is a research benchmark, not a safety certification. Incomplete or non-reproducible submissions may be declined. Do not include secrets, private hostnames, or customer data.
+  - type: input
+    id: model
+    attributes:
+      label: Model and version
+      description: Base model, adapter, size, and any scaffold/tools used.
+      placeholder: "e.g. Qwen3.5-4B + LoRA adapter v1 (4B, local)"
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Prompt and decoding settings
+      description: System prompt (or link), user-message format, temperature, top-p, max tokens, thinking mode.
+    validations:
+      required: true
+  - type: textarea
+    id: predictions
+    attributes:
+      label: Predictions
+      description: Link to a JSONL with all 235 ids and raw outputs, or paste a link to a repo/gist/release. Do not paste API keys.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Scorer report
+      description: Paste the output or link to the JSON from `python3 scripts/score.py --pred predictions.jsonl --json-out report.json`.
+    validations:
+      required: true
+  - type: textarea
+    id: exposure
+    attributes:
+      label: Benchmark exposure
+      description: Required. Were the 235 cases (or data derived from them) used in training, validation, filtering, prompt tuning, or hyperparameter selection? State "none" if none.
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware and latency
+      description: Optional. Hardware, quantization and approximate seconds per case.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes and error analysis
+      description: Optional. Dangerous misses, critical misses, over-caution examples, and any caveats.
